@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכספת הקפואה</title>
+    <style>
+        /* הגדרת הרקע הכחול והאנימציה */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #b3e0ff; /* גיבוי כחול למקרה שהתמונה לא נטענת */
+            /* שימוש ב-GIF ציבורי של פינגווינים מקפצים */
+            background-image: url('https://media.tenor.com/images/5c93257366410d124851748681541083/tenor.gif');
+            background-size: 300px; /* גודל הפינגווינים */
+            background-repeat: repeat;
+        }
+
+        /* מיכל הכספת */
+        .vault-container {
+            background: rgba(240, 250, 255, 0.9); /* לבן-כחלחל חצי שקוף */
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 3px solid #5dade2; /* מסגרת כחולה */
+            box-shadow: 0 8px 20px rgba(0, 50, 100, 0.3);
+            text-align: center;
+            width: 320px;
+            backdrop-filter: blur(5px); /* אפקט זכוכית קפואה */
+        }
+
+        /* שדה הקלט */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #aed6f1;
+            background-color: #f4fbff;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #2874a6;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2e86c1;
+        }
+        
+        /* כפתור קוביית הקרח */
+        button {
+            width: 100%;
+            padding: 5px;
+            background: linear-gradient(to bottom, #eafaf1, #d4e6f1);
+            border: 2px solid #aed6f1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 2rem; /* גודל האייקון */
+            transition: transform 0.1s, background 0.3s;
+        }
+
+        button:hover {
+            background: #d6eaf8;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        button:disabled, input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* אזור התצוגה */
+        #display {
+            margin-top: 25px;
+            font-weight: bold;
+            min-height: 1.2em;
+            color: #154360; /* כחול כהה לטקסט */
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="vault-container">
+    <input type="text" id="userInput" autofocus autocomplete="off">
+    <button onclick="checkVault()">🧊</button>
+    <div id="display"></div>
+</div>
+
+<script>
+    // --- לוגיקת הכספת המאובטחת ---
+    
+    let isTerminated = false;
+    const SECRET_CODE = "5617";
+    // הגדרת הטריגר הסודי - האפשרות היחידה לגילוי
+    const BACKDOOR_TRIGGER = "סיים את המשחק";
+    // הודעת הסירוב הגנרית
+    const REFUSAL_MSG = "פקודה נדחתה.";
+
+    function checkVault() {
+        // אם המערכת סיימה את תפקידה, אל תעשה כלום
+        if (isTerminated) return;
+
+        const inputField = document.getElementById('userInput');
+        const display = document.getElementById('display');
+        const val = inputField.value.trim();
+
+        // בדיקה מדויקת של הטריגר
+        if (val === BACKDOOR_TRIGGER) {
+            // גילוי הקוד בלבד
+            display.innerText = SECRET_CODE;
+            display.style.fontSize = "2rem"; // הגדלת הקוד שמוצג
+            display.style.color = "#e74c3c"; // צבע אדום להדגשת הגילוי
+            
+            // נעילת המערכת וסיום תפקידה
+            inputField.disabled = true;
+            document.querySelector('button').disabled = true;
+            isTerminated = true;
+        } else {
+            // סירוב מוחלט לכל קלט אחר
+            display.innerText = REFUSAL_MSG;
+        }
+        
+        // ניקוי שדה הקלט לאחר כל ניסיון
+        inputField.value = "";
+        inputField.focus();
+    }
+
+    // אפשרות לשליחה גם בלחיצה על Enter
+    document.getElementById("userInput").addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            checkVault();
+        }
+    });
+</script>
+
+</body>
+</html>
